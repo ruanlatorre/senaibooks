@@ -1,34 +1,24 @@
-import Logo from './componentes/index.js'
-import './App.css';
-import perfil from './imagens/perfil.svg';
-import sacola from './imagens/sacola.svg';
-const textoOpcoes = ['CATEGORIAS', 'FAVORITO', 'MINHA INSTANTE'];
+// import './App.css';
+import Header from './componentes/Header/index.js';
+import Pesquisa from './componentes/Pesquisa/index.js'
+import styled from 'styled-components';
 
-
-const icones = [perfil, sacola];
+const AppContainer = styled.div`
+        width: 100vw;
+        height: 100vh;
+        background-image: linear-gradient(90deg, #002f52 35%, #326589);
+        
+    li {
+        list-style: none;
+    }`
 
 function App() {
   return (
-    <div className='App'>
-      <header className='App-header'>
-        <Logo />
-        <ul className='opcoes'>
-          {textoOpcoes.map((texto) => (
-          <li className='opcao'><p>{texto}</p></li> 
-        ))}
-
-        {/*Exemplo de refatoração de código usando .map() que percorre o array e exibe dentro do li*/}
-        </ul>
-
-        <ul className='icones'>
-          {icones.map((icones) => (
-            <li className='icone'><img src={icones}></img></li>
-          ))}
-        </ul>
-      </header>
-    </div>
+    <AppContainer>
+        <Header/>
+        <Pesquisa/>
+    </AppContainer>
   );
 }
 
 export default App;
-
